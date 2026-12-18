@@ -57,7 +57,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              内置 <strong>24 套 Canvas 60fps 爆款包装卡片与高阶炫酷特效</strong>（3D 玻璃观点卡、数据飙升仪表盘、PK 对比卡、粒子星云、RGB 故障、HUD 雷达等），支持<strong>原背景 / 绿幕抠像 / 透明通道</strong>一键录制导出 <code>.webm</code> 与 <code>.png</code>，下方更配套 <strong>{totalAtlasCount} 张</strong>三库图鉴、混搭台与口播智能配卡。
+              内置 <strong>42 套 Canvas 60fps 爆款包装卡片（30 套）与高阶特效（12 套）</strong>（3D 玻璃观点卡、数据飙升仪表盘、PK 对比卡、粒子星云、RGB 故障、HUD 雷达等），支持<strong>原背景 / 绿幕抠像 / 透明通道</strong>一键录制导出 <code>.webm</code> 与 <code>.png</code>，下方更配套 <strong>{totalAtlasCount} 张</strong>三库图鉴、混搭台与口播智能配卡。
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -67,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 style={{ backgroundColor: '#E6B86A', color: '#0A0C10' }}
               >
                 <Film className="w-4 h-4" />
-                <span>进入 24 套爆款特效工坊</span>
+                <span>进入 42 套包装卡片与特效工坊</span>
                 <ArrowDownRight className="w-4 h-4" />
               </a>
 

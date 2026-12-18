@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Film, Search, Sparkles, Sliders, Layers } from 'lucide-react';
-import { VFX_PRESETS, VfxBgMode, VfxCategory, VfxPreset } from '../data/vfxPresets';
+import {
+  VFX_CARD_SUBCATEGORIES,
+  VFX_PRESETS,
+  VfxBgMode,
+  VfxCardSubCategory,
+  VfxCategory,
+  VfxPreset,
+} from '../data/vfxPresets';
 import { VfxCanvasCard } from './VfxCanvasCard';
 
 interface VfxCardStudioSectionProps {
@@ -9,27 +16,35 @@ interface VfxCardStudioSectionProps {
 
 export const VfxCardStudioSection: React.FC<VfxCardStudioSectionProps> = ({ onOpenStudio }) => {
   const [activeCategory, setActiveCategory] = useState<'all' | VfxCategory>('all');
+  const [activeSubCat, setActiveSubCat] = useState<'all' | VfxCardSubCategory>('all');
   const [previewBgMode, setPreviewBgMode] = useState<VfxBgMode>('original');
   const [query, setQuery] = useState('');
+
+  const cardCount = useMemo(() => VFX_PRESETS.filter((p) => p.category === 'card').length, []);
+  const vfxCount = useMemo(() => VFX_PRESETS.filter((p) => p.category === 'vfx').length, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return VFX_PRESETS.filter((p) => {
       if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+      if (activeCategory !== 'vfx' && activeSubCat !== 'all') {
+        if (p.category !== 'card' || p.subCategory !== activeSubCat) return false;
+      }
       if (!q) return true;
       return (
         p.code.toLowerCase().includes(q) ||
         p.nameZh.toLowerCase().includes(q) ||
         p.nameEn.toLowerCase().includes(q) ||
         p.summary.toLowerCase().includes(q) ||
+        (p.subCategory && p.subCategory.toLowerCase().includes(q)) ||
         p.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, activeSubCat, query]);
 
   return (
     <section id="vfx-studio" className="py-10 sm:py-14 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
@@ -38,10 +53,10 @@ export const VfxCardStudioSection: React.FC<VfxCardStudioSectionProps> = ({ onOp
               <span>MOTIONDESK 2.0 FLAGSHIP · 60FPS CANVAS ENGINE</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold" style={{ color: 'var(--text-primary)' }}>
-              24 套爆款视频包装卡片 &amp; 高阶炫酷特效工坊
+              {VFX_PRESETS.length} 套爆款视频包装卡片 &amp; 高阶炫酷特效工坊
             </h2>
             <p className="text-sm mt-1 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
-              全部由原生 HTML5 Canvas 2D 60fps 实时渲染。点击任意卡片即可在线改文案、改数据、换配色，切换<strong>原背景 / 绿幕抠像 / 透明通道</strong>，一键导出高清 <code>.webm</code> 动效视频或 <code>.png</code> 直接拖进剪映、PR、达芬奇！
+              收录 <strong>{cardCount} 套实战包装卡片</strong> + <strong>{vfxCount} 套高阶炫酷特效</strong>，全部由原生 HTML5 Canvas 2D 60fps 实时渲染。支持在线改文案与数据、切换<strong>原背景 / 绿幕抠像 / 透明通道</strong>，一键导出高清 <code>.webm</code> 动效视频或 <code>.png</code> 直接进剪映、PR、达芬奇！
             </p>
           </div>
 
@@ -91,16 +106,19 @@ export const VfxCardStudioSection: React.FC<VfxCardStudioSectionProps> = ({ onOp
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="flex flex-wrap gap-2">
             {[
-              { id: 'all' as const, label: '全部 24 套', icon: Sparkles },
-              { id: 'card' as const, label: '爆款包装卡片 12 套', icon: Layers },
-              { id: 'vfx' as const, label: '高阶炫酷特效 12 套', icon: Film },
+              { id: 'all' as const, label: `全部 ${VFX_PRESETS.length} 套`, icon: Sparkles },
+              { id: 'card' as const, label: `爆款包装卡片 ${cardCount} 套`, icon: Layers },
+              { id: 'vfx' as const, label: `高阶炫酷特效 ${vfxCount} 套`, icon: Film },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeCategory === tab.id;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveCategory(tab.id)}
+                  onClick={() => {
+                    setActiveCategory(tab.id);
+                    if (tab.id === 'vfx') setActiveSubCat('all');
+                  }}
                   className="px-3.5 py-2 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 cursor-pointer transition-all"
                   style={{
                     backgroundColor: active ? '#E6B86A' : 'var(--bg-card)',
@@ -121,7 +139,7 @@ export const VfxCardStudioSection: React.FC<VfxCardStudioSectionProps> = ({ onOp
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索玻璃卡、仪表盘、粒子、故障、雷达..."
+              placeholder="搜索聊天、K线、雷达、倒计时、字幕..."
               className="w-full pl-9 pr-3 py-2 rounded-xl border text-xs focus:outline-none"
               style={{
                 backgroundColor: 'var(--bg-card)',
@@ -132,7 +150,50 @@ export const VfxCardStudioSection: React.FC<VfxCardStudioSectionProps> = ({ onOp
           </div>
         </div>
 
-        {/* 24 Live Canvas Cards Grid */}
+        {/* Sub-category Pill Filter Bar for Packaging Cards */}
+        {activeCategory !== 'vfx' && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              onClick={() => setActiveSubCat('all')}
+              className="px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors"
+              style={{
+                backgroundColor: activeSubCat === 'all' ? 'var(--accent-cyan-soft)' : 'transparent',
+                borderColor:
+                  activeSubCat === 'all'
+                    ? 'color-mix(in srgb, var(--accent-cyan) 45%, transparent)'
+                    : 'var(--border-subtle)',
+                color: activeSubCat === 'all' ? 'var(--accent-cyan)' : 'var(--text-secondary)',
+              }}
+            >
+              全部子分类
+            </button>
+            {VFX_CARD_SUBCATEGORIES.map((sub) => {
+              const active = activeSubCat === sub;
+              const cnt = VFX_PRESETS.filter((p) => p.category === 'card' && p.subCategory === sub).length;
+              return (
+                <button
+                  key={sub}
+                  onClick={() => setActiveSubCat(sub)}
+                  className="px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors"
+                  style={{
+                    backgroundColor: active ? 'var(--accent-cyan-soft)' : 'transparent',
+                    borderColor: active
+                      ? 'color-mix(in srgb, var(--accent-cyan) 45%, transparent)'
+                      : 'var(--border-subtle)',
+                    color: active ? 'var(--accent-cyan)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {sub} ({cnt})
+                </button>
+              );
+            })}
+            <span className="ml-auto text-xs font-mono-code" style={{ color: 'var(--text-muted)' }}>
+              当前显示 {filtered.length} 套
+            </span>
+          </div>
+        )}
+
+        {/* Live Canvas Cards Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((preset) => (
             <div
@@ -175,7 +236,7 @@ export const VfxCardStudioSection: React.FC<VfxCardStudioSectionProps> = ({ onOp
                       color: '#FFFFFF',
                     }}
                   >
-                    {preset.category === 'card' ? '实战包装卡' : '高阶特效'}
+                    {preset.subCategory || (preset.category === 'card' ? '实战包装卡' : '高阶特效')}
                   </span>
                 </div>
 

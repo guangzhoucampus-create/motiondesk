@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="全局搜索 (⌘K / /)"
           >
             <Search className="w-3.5 h-3.5" style={{ color: 'var(--accent-cyan)' }} />
-            <span className="hidden sm:inline">搜索 114+ 特效与图鉴</span>
+            <span className="hidden sm:inline">搜索 132+ 包装卡片与图鉴</span>
             <kbd
               className="hidden sm:inline-block font-mono-code text-[10px] px-1.5 py-0.5 rounded border"
               style={{

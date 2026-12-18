@@ -276,7 +276,7 @@ export function App() {
           <Logo size={30} />
           <div className="text-xs text-center sm:text-right space-y-1" style={{ color: 'var(--text-muted)' }}>
             <div>
-              MotionDesk 2.0 · 动效工作台 — 24 套 60FPS 炫酷特效视频导出 + 90 张三库视觉图鉴
+              MotionDesk 2.0 · 动效工作台 — 42 套 60FPS 包装卡片与特效视频导出 + 90 张三库视觉图鉴
             </div>
             <div className="font-mono-code text-[11px]">
               HTML5 Canvas 2D Engine · MediaRecorder WebM / Transparent PNG Export · React · TypeScript

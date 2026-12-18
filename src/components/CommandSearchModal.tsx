@@ -79,7 +79,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索 24 套爆款特效视频导出 + 90 张三库图鉴..."
+            placeholder="搜索 42 套包装卡片/特效导出 + 90 张三库图鉴..."
             className="w-full bg-transparent text-sm focus:outline-none"
             style={{ color: 'var(--text-primary)' }}
           />
