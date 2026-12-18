@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Sun, Moon, Layers, Sparkles, FileText, Bookmark } from 'lucide-react';
+import { Search, Sun, Moon, Layers, Sparkles, FileText, Bookmark, Film } from 'lucide-react';
 import { Logo } from './Logo';
 
 interface NavbarProps {
@@ -16,36 +16,40 @@ export const Navbar: React.FC<NavbarProps> = ({
   vaultCount,
 }) => {
   const navItems = [
+    { href: '#vfx-studio', label: '爆款特效工坊', icon: Film, highlight: true },
     { href: '#atlas', label: '三库图鉴', icon: Layers },
-    { href: '#mix-studio', label: '混搭合成台', icon: Sparkles },
-    { href: '#script-matcher', label: '脚本配卡器', icon: FileText },
-    { href: '#my-vault', label: '我的指纹库', icon: Bookmark, badge: vaultCount },
+    { href: '#mix-studio', label: '混搭台', icon: Sparkles },
+    { href: '#script-matcher', label: '口播配卡', icon: FileText },
+    { href: '#my-vault', label: '指纹库', icon: Bookmark, badge: vaultCount },
   ];
 
   return (
     <header
       className="sticky top-0 z-40 backdrop-blur-xl border-b"
       style={{
-        backgroundColor: theme === 'dark' ? 'rgba(10,12,16,0.82)' : 'rgba(246,244,239,0.85)',
+        backgroundColor: theme === 'dark' ? 'rgba(10,12,16,0.85)' : 'rgba(246,244,239,0.88)',
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <a href="#top" className="focus:outline-none">
           <Logo size={34} />
         </a>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className="px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors hover:opacity-100"
-                style={{ color: 'var(--text-secondary)' }}
+                className="px-3 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-colors hover:opacity-100"
+                style={{
+                  color: item.highlight ? 'var(--accent-gold)' : 'var(--text-secondary)',
+                  backgroundColor: item.highlight ? 'var(--accent-gold-soft)' : 'transparent',
+                }}
               >
-                <Icon className="w-3.5 h-3.5" style={{ color: 'var(--accent-gold)' }} />
+                <Icon className="w-3.5 h-3.5" style={{ color: item.highlight ? 'var(--accent-gold)' : 'var(--accent-cyan)' }} />
                 <span>{item.label}</span>
                 {item.badge !== undefined && item.badge > 0 && (
                   <span
@@ -75,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="全局搜索 (⌘K / /)"
           >
             <Search className="w-3.5 h-3.5" style={{ color: 'var(--accent-cyan)' }} />
-            <span className="hidden sm:inline">搜索 90+ 动效与风格</span>
+            <span className="hidden sm:inline">搜索 114+ 特效与图鉴</span>
             <kbd
               className="hidden sm:inline-block font-mono-code text-[10px] px-1.5 py-0.5 rounded border"
               style={{

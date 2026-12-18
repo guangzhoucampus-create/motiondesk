@@ -3,9 +3,12 @@ import { STYLES_DATA } from './data/stylesData';
 import { MOTIONS_DATA } from './data/motionsData';
 import { LIGHTING_DATA } from './data/lightingData';
 import { generateAgentSpec } from './data/presetsAndSamples';
+import { VfxBgMode, VfxPreset } from './data/vfxPresets';
 import { AtlasCard, MixRecipe, VaultExportData } from './types';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { VfxCardStudioSection } from './components/VfxCardStudioSection';
+import { VfxExportStudioModal } from './components/VfxExportStudioModal';
 import { AtlasSection } from './components/AtlasSection';
 import { CardInspectorModal } from './components/CardInspectorModal';
 import { MixStudioSection } from './components/MixStudioSection';
@@ -45,6 +48,9 @@ export function App() {
   const [mixMotionId, setMixMotionId] = useState('motion-042');
   const [mixLightingId, setMixLightingId] = useState('lighting-076');
 
+  const [activeVfxPreset, setActiveVfxPreset] = useState<VfxPreset | null>(null);
+  const [activeVfxBgMode, setActiveVfxBgMode] = useState<VfxBgMode>('original');
+
   const [inspectedCard, setInspectedCard] = useState<AtlasCard | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -55,7 +61,7 @@ export function App() {
 
   useEffect(() => {
     if (!toastMsg) return;
-    const t = window.setTimeout(() => setToastMsg(null), 2400);
+    const t = window.setTimeout(() => setToastMsg(null), 2600);
     return () => window.clearTimeout(t);
   }, [toastMsg]);
 
@@ -118,6 +124,11 @@ export function App() {
     () => [...allStyles, ...allMotions, ...allLighting],
     [allStyles, allMotions, allLighting]
   );
+
+  const openVfxStudio = (preset: VfxPreset, initialBg: VfxBgMode = 'original') => {
+    setActiveVfxPreset(preset);
+    setActiveVfxBgMode(initialBg);
+  };
 
   const toggleFavorite = (id: string) => {
     setFavorites((prev) => {
@@ -198,13 +209,14 @@ export function App() {
 
       <main className="flex-1">
         <HeroSection
-          styles={allStyles}
-          motions={allMotions}
-          lighting={allLighting}
-          totalCount={allCards.length}
-          onJumpToMix={handleJumpToMix}
+          totalAtlasCount={allCards.length}
+          onOpenVfxStudio={(preset) => openVfxStudio(preset, 'original')}
         />
 
+        {/* Flagship Section #1: 24 Canvas 60fps Cards & High-Impact VFX + Real WebM/PNG Export */}
+        <VfxCardStudioSection onOpenStudio={openVfxStudio} />
+
+        {/* Secondary Modules: 90-card Atlas, Mix Studio, Script Matcher, My Vault */}
         <AtlasSection
           allCards={allCards}
           favorites={favorites}
@@ -264,14 +276,21 @@ export function App() {
           <Logo size={30} />
           <div className="text-xs text-center sm:text-right space-y-1" style={{ color: 'var(--text-muted)' }}>
             <div>
-              MotionDesk · 动效工作台 — 90+ 实时动态视频包装视觉图鉴 · 风格 × 动效 × 光影三库解耦合成
+              MotionDesk 2.0 · 动效工作台 — 24 套 60FPS 炫酷特效视频导出 + 90 张三库视觉图鉴
             </div>
             <div className="font-mono-code text-[11px]">
-              Built with React · TypeScript · Tailwind CSS · Framer Motion · 60FPS Procedural Engine
+              HTML5 Canvas 2D Engine · MediaRecorder WebM / Transparent PNG Export · React · TypeScript
             </div>
           </div>
         </div>
       </footer>
+
+      <VfxExportStudioModal
+        preset={activeVfxPreset}
+        initialBgMode={activeVfxBgMode}
+        onClose={() => setActiveVfxPreset(null)}
+        onNotify={notify}
+      />
 
       <CardInspectorModal
         card={inspectedCard}
@@ -287,6 +306,7 @@ export function App() {
         allCards={allCards}
         onClose={() => setSearchOpen(false)}
         onSelectCard={setInspectedCard}
+        onSelectVfx={(preset) => openVfxStudio(preset, 'original')}
       />
 
       <Toast message={toastMsg} />
